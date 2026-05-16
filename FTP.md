@@ -46,60 +46,153 @@ Developper une application client-serveur en mode console, fondee sur le mecanis
 - Retransmissions.
 
 
-## IFT 1810 - JAVA
-
-### Objectifs pedagogiques
-
-- But du programme : mettre en pratique les fonctions en Java.
-- But du cours : maitriser les instructions d'affichage et de lecture, l'affectation, les operateurs, les structures conditionnelles (`if`, `switch`) et les boucles de repetition.
-
-### Structure attendue
-
-- Sections clairement delimitees.
-- Methodes bien isolees.
-- Methode `main` claire et sequentielle.
-- Commentaires pedagogiques utiles et concis.
-
-### Style de developpement
-
-- Application en mode console uniquement.
-- Affichages propres et lisibles.
-- Noms de variables explicites.
-- Approche KISS : simple et rigoureuse.
-
-### Bonnes pratiques Java
-
-- Utilisation de classes personnalisees.
-- Separation claire entre constructeurs et methodes.
-- Journalisation avec `System.out.println` et `printf`.
-- Boucles et conditions simples, sans complexite inutile.
-
-### Application au projet FTP
-
-Classes envisagees :
-
-- `Client`
-- `Serveur`
-
-Methodes envisagees :
+## Architecture finale recommandee
 
 ```text
-testerConnexion()
-transfererFichier()
-listerRepertoire()
-envoyerTrame()
-recevoirTrame()
-envoyerACK()
+IFT-3820_Projet1_Reseaux/
+|
+|-- src/
+|   |-- client.java
+|   |-- serveur.java
+|   |-- test.txt
+|   `-- test_cp.txt
+|
+|-- bin/
+|
+|-- README.md
+|
+`-- .gitignore
 ```
 
-Etiquettes de logs recommandees :
+## Structure logique des fichiers Java
+
+### serveur.java
 
 ```text
-[CLIENT]
-[SERVEUR]
-[ACK]
-[TIMEOUT]
-[RETRANSMISSION]
+public class serveur
+|
+|-- main()
+|
+|-- attendreConnexion()
+|
+|-- traiterCommande()
+|
+|-- traiterConnexion()
+|
+|-- recevoirFichier()
+|
+|-- envoyerAcquittement()
+|
+|-- envoyerListeRepertoire()
+|
+`-- fermerConnexion()
+```
+
+Responsabilites :
+
+```text
+- Creer ServerSocket
+- Ecouter sur le port 1500
+- Accepter les clients
+- Lire la commande
+- Recevoir les trames
+- Envoyer ACK
+- Simuler pertes
+- Ecrire test_cp.txt
+- Envoyer liste du repertoire
+```
+
+### client.java
+
+```text
+public class client
+|
+|-- main()
+|
+|-- afficherMenu()
+|
+|-- testerConnexion()
+|
+|-- transfererFichier()
+|
+|-- envoyerTrame()
+|
+|-- attendreAcquittement()
+|
+|-- listerRepertoire()
+|
+`-- fermerConnexion()
+```
+
+Responsabilites :
+
+```text
+- Afficher menu console
+- Demander IP + port
+- Creer Socket
+- Envoyer commande
+- Lire test.txt
+- Envoyer trames
+- Gerer timeout 1000 ms
+- Retransmettre
+- Afficher logs
+```
+
+## Communication reseau
+
+### Commandes
+
+```text
+1 = TEST_CONNEXION
+2 = TRANSFERT_FICHIER
+3 = LISTE_REPERTOIRE
+4 = QUITTER
+```
+
+### Format des trames
+
+```text
+0Bonjour
+1Bonjour
+```
+
+```text
+0 = premiere transmission
+1 = retransmission
+```
+
+## Fichiers
+
+### test.txt
+
+```text
+Fichier source envoye par le client
+```
+
+### test_cp.txt
+
+```text
+Fichier cree par le serveur
+```
+
+## Execution
+
+### Compiler
+
+```bash
+javac src/*.java -d bin
+```
+
+### Lancer serveur
+
+```bash
+java -cp bin serveur 1500
+```
+
+### Lancer client
+
+```bash
+java -cp bin client
 ```
 
 ## La couche Transport
