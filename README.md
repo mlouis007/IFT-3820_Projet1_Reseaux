@@ -31,6 +31,8 @@ Le client doit donc être configuré avec :
 
 Vous pouvez utiliser et adapter, si nécessaire, les classes d’exemple fournies dans les ressources du projet.
 
+Les exemples de classes via https://docs.oracle.com/javase/8/docs/api/java/net/Socket.html peuvent être utiles pour la gestion de la connexion et des temporisateurs.
+
 À chaque connexion réussie, le serveur doit envoyer le message suivant :
 
 Connexion réussie. Bienvenue !
