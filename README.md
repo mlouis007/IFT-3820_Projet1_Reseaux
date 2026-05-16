@@ -1,0 +1,83 @@
+## Projet FTP
+
+L’objectif est d’implémenter une version simplifiée d’un protocole de transfert de fichiers (FTP), fondée sur le mécanisme de communication **Stop-and-Wait**.
+
+## Tâches
+
+- Développer une application client-serveur en Java.
+- Aucune interface graphique n’est requise : l’application doit fonctionner exclusivement en mode console.
+
+## Application
+
+L’application doit proposer un menu interactif comportant les options suivantes :
+
+**Bienvenue**
+
+Menu :
+1. Tester la connexion au serveur
+2. Transférer un fichier vers le serveur
+3. Lister le contenu du répertoire courant du serveur
+4. Quitter l’application
+
+Faites votre choix >
+
+## 1. Tester la connexion au serveur
+
+L’objectif est d’établir une connexion avec un serveur à l’écoute en permanence sur un port donné.
+
+Le client doit donc être configuré avec :
+- l’adresse IP du serveur ;
+- le numéro de port d’écoute.
+
+Vous pouvez utiliser et adapter, si nécessaire, les classes d’exemple fournies dans les ressources du projet.
+
+À chaque connexion réussie, le serveur doit envoyer le message suivant :
+
+Connexion réussie. Bienvenue !
+
+
+## 2. Transférer un fichier vers le serveur
+
+Implémenter un transfert de fichier du client vers le serveur à l’aide d’une version simplifiée du protocole Stop-and-Wait.
+
+Exigences de transfert :
+
+- Le client doit d’abord demander le nom du fichier source (par exemple : test.txt).
+- Avant l’envoi, le nom du fichier destination doit être dérivé en ajoutant le suffixe _cp (par exemple : test_cp.txt).
+- La lecture du fichier doit s’effectuer ligne par ligne ; chaque ligne est considérée comme une trame.
+- Toute trame reçue doit faire l’objet d’un acquittement par le serveur.
+- Côté client, un temporisateur de 1000 ms doit être associé à chaque trame transmise.
+- À l’expiration du temporisateur, la trame correspondante doit être considérée comme perdue et retransmise.
+
+Identification des trames :
+
+- Chaque trame doit être préfixée par un caractère de contrôle :
+- 0 pour une première transmission ;
+- 1 pour une retransmission après perte.
+- Le serveur doit retirer ce caractère de contrôle avant d’écrire les données dans le fichier de destination.
+
+Pertes à simuler :
+
+- la perte de la deuxième trame au niveau du serveur ;
+- la perte de l’acquittement de la cinquième trame au niveau du client.
+
+## 3. Lister le contenu du répertoire courant du serveur
+
+Cette option doit permettre d’afficher, côté client, la liste des fichiers présents dans le répertoire courant du serveur.
+
+Le serveur doit :
+
+- construire une chaîne de caractères contenant les noms des fichiers locaux ;
+- transmettre cette chaîne au client.
+
+Le client doit afficher la liste reçue de manière lisible.
+
+## 4. Quitter l’application
+
+Cette option met fin à l’exécution de l’application.
+
+## Exigences générales
+
+- Les consoles du client et du serveur doivent journaliser les événements significatifs (ouverture et fermeture de connexion, envoi et réception de messages, expiration de temporisateur, etc.).
+- La connexion doit être fermée proprement à la fin du traitement de chaque option du menu.
+
