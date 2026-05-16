@@ -81,3 +81,38 @@ Cette option met fin à l’exécution de l’application.
 - Les consoles du client et du serveur doivent journaliser les événements significatifs (ouverture et fermeture de connexion, envoi et réception de messages, expiration de temporisateur, etc.).
 - La connexion doit être fermée proprement à la fin du traitement de chaque option du menu.
 
+
+## Fichiers fournis
+
+Deux fichiers Java d'exemple sont fournis pour établir une connexion simple entre un client et un serveur :
+
+- exemple_client.java
+- exemple_serveur.java
+
+Procédure de test recommandée :
+
+1. Exécuter d'abord exemple_serveur.java.
+2. Pendant que le serveur est en cours d'exécution, lancer exemple_client.java sur la même machine.
+3. Vérifier que la connexion client-serveur est correctement établie.
+
+## Rappel d'exécution
+
+### Lancer le serveur
+
+```bash
+javac serveur.java
+java serveur <numero_du_port>
+```
+
+### Lancer le client
+
+```bash
+javac client.java
+java client
+```
+
+## Référence suggérée
+
+La documentation de la classe Socket en Java peut être utile, notamment pour la gestion de la temporisation :
+
+- https://docs.oracle.com/javase/8/docs/api/java/net/Socket.html
