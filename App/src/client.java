@@ -45,7 +45,7 @@ public class client {
 
     /*
      * -------------------------------------------------------------------------
-     * Methode principale
+    * Fonction principale
      * - Lit les arguments (host, port)
      * - Affiche la banniere
      * - Lance la boucle menu
@@ -106,7 +106,7 @@ public class client {
 
     /*
      * -------------------------------------------------------------------------
-     * Methode: afficherMenu
+    * Fonction: afficherMenu
      * Role: afficher les 4 options du menu client.
      * -------------------------------------------------------------------------
      */
@@ -121,7 +121,7 @@ public class client {
 
     /*
      * -------------------------------------------------------------------------
-     * Methode: afficherBanniere
+    * Fonction: afficherBanniere
      * Role: afficher l'entete visuelle du programme client.
      * -------------------------------------------------------------------------
      */
@@ -275,7 +275,7 @@ public class client {
 
     /*
      * -------------------------------------------------------------------------
-     * Methode: envoyerTrame
+    * Fonction: envoyerTrame
      * Role: construire et envoyer une trame (flag 0/1 + payload).
      * -------------------------------------------------------------------------
      */
@@ -328,7 +328,7 @@ public class client {
 
     /*
      * -------------------------------------------------------------------------
-     * Methode: ackMatchesSequence
+    * Fonction: ackMatchesSequence
      * Role: verifier si l'ACK recu correspond a la trame attendue.
      * -------------------------------------------------------------------------
      */
@@ -424,7 +424,7 @@ public class client {
 
     /*
      * -------------------------------------------------------------------------
-     * Methode: askHost
+    * Fonction: askHost
      * Role: lire l'adresse IP serveur (ou garder la valeur par defaut).
      * -------------------------------------------------------------------------
      */
@@ -436,7 +436,7 @@ public class client {
 
     /*
      * -------------------------------------------------------------------------
-     * Methode: askPort
+    * Fonction: askPort
      * Role: lire un port numerique valide (ou garder la valeur par defaut).
      * -------------------------------------------------------------------------
      */
@@ -460,7 +460,7 @@ public class client {
 
     /*
      * -------------------------------------------------------------------------
-     * Methode: buildCopyName
+    * Fonction: buildCopyName
      * Role: construire le nom destination avec suffixe _cp.
      * -------------------------------------------------------------------------
      */
@@ -475,7 +475,7 @@ public class client {
 
     /*
      * -------------------------------------------------------------------------
-     * Methode: fermerConnexion
+    * Fonction: fermerConnexion
      * Role: fermer proprement la session applicative (BYE + confirmation).
      * -------------------------------------------------------------------------
      */

@@ -36,7 +36,7 @@ public class serveur {
 
     /*
      * -------------------------------------------------------------------------
-     * Methode principale
+    * Fonction principale
      * - Lit le port (optionnel)
      * - Cree le ServerSocket
      * - Lance la boucle d'acceptation des clients
@@ -71,7 +71,7 @@ public class serveur {
 
     /*
      * -------------------------------------------------------------------------
-     * Methode: attendreConnexion
+    * Fonction: attendreConnexion
      * Role: accepter les connexions clientes en boucle infinie.
      * -------------------------------------------------------------------------
      */
@@ -244,7 +244,7 @@ public class serveur {
 
     /*
      * -------------------------------------------------------------------------
-     * Methode: envoyerAcquittement
+    * Fonction: envoyerAcquittement
      * Role: envoyer un ACK normal ou un ACK retransmis.
      * -------------------------------------------------------------------------
      */
