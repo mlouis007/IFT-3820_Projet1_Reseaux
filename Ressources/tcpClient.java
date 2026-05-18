@@ -6,7 +6,7 @@ import java.io.*;
 /**  tcpClient
  **  Utilisation:
  **  Lancer l'application par la commande java tcpClient <adresse IP du serveur>: <port destination>
- **  Insérer une ligne et taper "entrer" pour l'envoyer au serveur
+ **  InsÃ©rer une ligne et taper "entrer" pour l'envoyer au serveur
  **	 quitter l'application en tapant "."
  **/
 
@@ -33,7 +33,7 @@ public class tcpClient
 		System.out.println("*********************************\n\n");
 		
 		
-		// si l'adresse et le port sont donnés en argument!!
+		// si l'adresse et le port sont donnÃ©s en argument!!
 		if(args.length == 2) 
 		{
 			//adresse
@@ -58,7 +58,7 @@ public class tcpClient
 			}
 		}
 
-		// on assigne l'adresse si ceci n'a pas encore été fait
+		// on assigne l'adresse si ceci n'a pas encore Ã©tÃ© fait
 		if(adresse==null)
 		{
 			try
@@ -80,9 +80,9 @@ public class tcpClient
 					   adresse.getHostAddress()+
 					   ":" + port+ ", veuillez patienter...");
 			socket = new Socket(adresse, port);
-			System.out.println("connecté au serveur " +
+			System.out.println("connectÃ© au serveur " +
 					   socket.getInetAddress()+
-					   ":" + socket.getPort()+ ": insérer du texte à envoyer");
+					   ":" + socket.getPort()+ ": insÃ©rer du texte Ã  envoyer");
 		
 		} catch (UnknownHostException e) {
 			System.out.println("\nServeur " + adresse +":"+ port + " inconnu.");
@@ -90,7 +90,7 @@ public class tcpClient
 		}
 		catch (IOException e) 
 		{
-			System.out.println("connexion échouée, adresse/port incorrect");
+			System.out.println("connexion Ã©chouÃ©e, adresse/port incorrect");
 			//erreur, on quitte
 			System.exit(1);
 		}
@@ -98,16 +98,16 @@ public class tcpClient
 		//Envoi de message texte au serveur
 		try 
 		{
-			//les échanges avec le ssocket serveur se font à travers inpout et output
+			//les Ã©changes avec le ssocket serveur se font Ã  travers inpout et output
 			input = new BufferedReader(new InputStreamReader(System.in)); 
 			output = new PrintWriter(socket.getOutputStream(),true);
 			
-			// on envoi le message inséré sur console
+			// on envoi le message insÃ©rÃ© sur console
 			while(true) 
 			{
 				lineToBeSent = input.readLine();
 				
-				// arrêt si ligne= "."
+				// arrÃªt si ligne= "."
 				if(lineToBeSent.equals("."))
 				{
 					break;

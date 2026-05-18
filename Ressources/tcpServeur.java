@@ -11,8 +11,8 @@ import java.io.*;
 /**  TCPServeur
  **  Utilisation:
  **  Lancer l'application par la commande java tcpServeur <port d'ecoute>
- **  Le serveur reste en attente d'un client. Quand la connexion est établie, 
- **  il va afficher les messages envoyées par ce client
+ **  Le serveur reste en attente d'un client. Quand la connexion est Ã©tablie, 
+ **  il va afficher les messages envoyÃ©es par ce client
  **	 quitter l'application avec ctrl+C
  **/
 
@@ -30,7 +30,7 @@ public class tcpServeur
 		System.out.println("\n\n*********************************");
 		System.out.println("***********Serveur***************");
 		System.out.println("*********************************\n\n");
-		// si le port est donné en argument!!
+		// si le port est donnÃ© en argument!!
 		if(args.length == 1) 
 		{
 			try 
@@ -60,7 +60,7 @@ public class tcpServeur
 						   ":" + socket.getPort());
 				input = new BufferedReader(new InputStreamReader(socket.getInputStream())); 
 				
-				// imprimer le texte reçu 
+				// imprimer le texte reÃ§u 
 				try 
 				{
 					while(true) 
@@ -76,11 +76,11 @@ public class tcpServeur
 					System.out.println(e);
 				}
 			
-				// connexion fermée par client
+				// connexion fermÃ©e par client
 				try 
 				{
 					socket.close();
-					System.out.println("connexion fermée par le client");
+					System.out.println("connexion fermÃ©e par le client");
 				}
 				catch (IOException e) {
 					System.out.println(e);
