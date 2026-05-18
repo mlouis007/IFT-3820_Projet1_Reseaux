@@ -1,0 +1,137 @@
+/* Fichier Personne.java
+   Auteur : Michecarde Louis
+   Cours   : IFT 1810 section A
+   Trimestre : H25
+   But du programme : Les fonctions en langage JAVA
+   But du cours : Instructions d affichage et de lecture, affectation et operateurs, la selection avec if et switch, boucle de repetition, etc. 
+   Derniere mise a jour : 01 04 2025           
+*/
+
+
+// ========================== Classe ===========================
+
+// Classe Personne
+class Personne {
+
+	private String naissance; // format "jj/mm/aaaa", ex : "25/12/1990"
+	private int nbCafe;       // nombre de tasses de café par jour
+
+	// =================== Constructeurs ===================
+	public Personne(String pNaissance, int pNbCafe) {
+		naissance = pNaissance;
+		nbCafe = pNbCafe;
+	}
+
+	public Personne(String pNaissance) {
+		naissance = pNaissance;
+		nbCafe = 1;
+	}
+
+	// =================== Accesseurs ===================
+	public int getJour() {
+		return Integer.parseInt(naissance.substring(0, 2));
+	}
+
+	public int getAnnee() {
+		return Integer.parseInt(naissance.substring(6));
+	}
+
+	public int getRangMois() {
+		return Integer.parseInt(naissance.substring(3, 5));
+	}
+
+	public String getMois() {
+		String[] nomMois = {
+			"janvier", "fevrier", "mars", "avril", "mai", "juin",
+			"juillet", "aout", "septembre", "octobre", "novembre", "decembre"
+		};
+		return nomMois[getRangMois() - 1];
+	}
+
+	public int getCafe() {
+		return nbCafe;
+	}
+
+	// =================== Mutateur ===================
+	public void setCafe(int pNbCafe) {
+		nbCafe = pNbCafe;
+	}
+
+	// =================== Affichage ===================
+	public void afficher(String en_tete) {
+		System.out.printf("%s:\n", en_tete);
+		System.out.printf("Naissance : %d %s %d\n", getJour(), getMois(), getAnnee());
+		System.out.printf("Cafe  : %d tasse(s) par jour\n\n", nbCafe);
+	}
+}
+
+// ========================== Classe principale ===========================
+
+public class TestPersonne {
+
+	public static void main(String[] args) {
+
+		// ======= Partie 1 : Données d'exemple initiales (pers1 à pers3) =======
+		System.out.println("=== Données d'exemple : instanciation de pers1 à pers3 ===");
+		Personne pers1 = new Personne("15/07/1980", 3);
+		Personne pers2 = new Personne("23/04/1975");	// café par défaut = 1
+		Personne pers3 = new Personne("09/11/1982", 5);
+
+		pers1.afficher("Informations de la première personne");
+		pers2.afficher("Informations de la deuxième personne");
+		pers3.afficher("Informations de la troisième personne");
+
+		// Exemple de modification comme mentionné dans l'énoncé
+		// Modification : Pers2.setCafe(pers1.getCafe() + pers3.getCafe()-2);
+		pers2.setCafe(pers1.getCafe() + pers3.getCafe() - 2);
+		System.out.println("=== Après modification du café de pers2 ===");
+		pers2.afficher("Nouvelle valeur café pour pers2");
+
+		// ======= Partie 2 : Tableau de 5 personnes =======
+		System.out.println("=== Initialisation du tableau de 5 personnes ===");
+		Personne[] pers = new Personne[5];
+		pers[0] = new Personne("28/02/2004", 3);
+		pers[1] = new Personne("03/02/1990"); // 1 tasse par défaut
+		pers[2] = new Personne("11/06/2004", 4);
+		pers[3] = new Personne("19/02/2004", 0);
+		pers[4] = new Personne("06/08/1992", 5);
+
+		// Affichage initial
+		System.out.println("=== Contenu initial du tableau pers ===");
+		for (int i = 0; i < pers.length; i++) {
+			pers[i].afficher("Personne " + i);
+		}
+
+		// Trouver la personne qui consomme le plus de café
+		int maxIndex = 0;
+		for (int i = 1; i < pers.length; i++) {
+			if (pers[i].getCafe() > pers[maxIndex].getCafe()) {
+				maxIndex = i;
+			}
+		}
+		System.out.println("=== Personne qui consomme le plus de café ===");
+		pers[maxIndex].afficher("Gros buveur de café");
+
+		// Réduction de 1 tasse pour ceux qui prennent au moins 2 cafés
+		for (int i = 0; i < pers.length; i++) {
+			if (pers[i].getCafe() >= 2) {
+				pers[i].setCafe(pers[i].getCafe() - 1);
+			}
+		}
+
+		// Réaffichage après modification
+		System.out.println("=== Contenu du tableau après modification ===");
+		for (int i = 0; i < pers.length; i++) {
+			pers[i].afficher("Personne " + i);
+		}
+
+		// Compter les personnes nées en 2004
+		int compteur2004 = 0;
+		for (int i = 0; i < pers.length; i++) {
+			if (pers[i].getAnnee() == 2004) {
+				compteur2004++;
+			}
+		}
+		System.out.printf("Nombre de personnes nées en 2004 : %d\n", compteur2004);
+	}
+}

@@ -1,0 +1,150 @@
+/* Fichier Personne.java
+   Auteur : Michecarde Louis
+   Cours   : IFT 1810 section A
+   Trimestre : H25
+   But du programme : Les fonctions en langage JAVA
+   But du cours : Instructions d affichage et de lecture, affectation et operateurs, la selection avec if et switch, boucle de repetition, etc. 
+   Derniere mise a jour : 01 04 2025           
+*/
+
+
+// ========================== Classe ===========================
+
+public class Personne {
+
+	private String naissance; // format "jj/mm/aaaa", ex : "25/12/1990"
+	private int nbCafe;       // nombre de tasses de café consommées par jour
+
+	// Constructeur avec 2 paramètres
+	public Personne(String pNaissance, int pNbCafe) {
+		naissance = pNaissance;
+		nbCafe = pNbCafe;
+	}
+
+	// Constructeur avec 1 paramètre : café par défaut = 1
+	public Personne(String pNaissance) {
+		naissance = pNaissance;
+		nbCafe = 1;
+	}
+
+
+
+	// ========================== Méthodes ===========================
+
+		// Affichage formaté avec titre
+		public void afficher(String titre) {
+			System.out.println(titre + " :");
+			System.out.println("   Naissance  : " + getNaissanceFormatee());
+			System.out.println("   Café       : " + nbCafe + " tasse(s) par jour");
+		}
+
+		// Affichage en une seule ligne, pour tableau
+		public void afficherLigne(int index) {
+			String tasseStr = (nbCafe <= 1) ? "tasse" : "tasses";
+			System.out.printf("%-5d%-15s%d %s%n", index, naissance, nbCafe, tasseStr);
+		}
+
+		// Formater la date "jj/mm/aaaa" en "jj mois aaaa"
+		public String getNaissanceFormatee() {
+			String[] parties = naissance.split("/");
+			String[] mois = {
+				"janvier", "février", "mars", "avril", "mai", "juin",
+				"juillet", "août", "septembre", "octobre", "novembre", "décembre"
+			};
+			int moisIndex = Integer.parseInt(parties[1]) - 1;
+			return parties[0] + " " + mois[moisIndex] + " " + parties[2];
+		}
+
+		// Réduire de 1 tasse si >= 2
+		public void reduireCafe() {
+			if (nbCafe >= 2) {
+				nbCafe--;
+			}
+		}
+
+		// Récupérer l'année de naissance
+		public int getAnnee() {
+			String[] parties = naissance.split("/");
+			return Integer.parseInt(parties[2]);
+		}
+
+		// ========================= Méthodes d’accès - ACCESS =========================
+
+		// Getter : retourne la date de naissance
+		public String getNaissance() {
+			return naissance;
+		}
+
+		// Getter : retourne le nombre de tasses de café
+		public int getNbCafe() {
+			return nbCafe;
+		}
+
+		// ====================== Méthodes de modification - MUTATEURS ======================
+
+		// Setter : modifier la date de naissance
+		public void setNaissance(String pNaissance) {
+			naissance = pNaissance;
+		}
+
+		// Setter : modifier le nombre de tasses de café
+		public void setNbCafe(int pNbCafe) {
+			nbCafe = pNbCafe;
+		}
+
+		// ================= Méthode principale (main) - INITIALISATION =================
+
+		public static void main(String[] args) {
+
+			// Création du tableau
+			Personne[] pers = new Personne[5];
+			pers[0] = new Personne("28/02/2004", 3);
+			pers[1] = new Personne("03/02/1990");         // par défaut
+			pers[2] = new Personne("11/06/2004", 4);
+			pers[3] = new Personne("19/02/2004", 0);
+			pers[4] = new Personne("06/08/1992", 5);
+
+			// 1. Affichage initial sous forme de tableau
+			System.out.println("Indice           Naissance      Cafe");
+			System.out.println("--------------------------------------------------------");
+			for (int i = 0; i < pers.length; i++) {
+				pers[i].afficherLigne(i);
+			}
+
+			// 2. Trouver et afficher la personne qui consomme le plus de café
+			int maxIndex = 0;
+			for (int i = 1; i < pers.length; i++) {
+				if (pers[i].getNbCafe() > pers[maxIndex].getNbCafe()) {
+					maxIndex = i;
+				}
+			}
+			System.out.println("\n========= PERSONNE QUI CONSOMME LE PLUS DE CAFÉ =========");
+			pers[maxIndex].afficher("Informations de la personne la plus caféinée");
+
+			// 3. Réduction de 1 tasse pour ceux qui consomment au moins 2
+			for (int i = 0; i < pers.length; i++) {
+				pers[i].reduireCafe();
+			}
+
+			// Modifications spécifiques
+			pers[1].setNbCafe(pers[0].getNbCafe() + pers[2].getNbCafe() - 2); // Pers2
+			pers[2].setNbCafe(pers[2].getNbCafe() - 1);                       // Pers3 (TP3)
+
+			// 4. Réaffichage après modifications
+			System.out.println("\n========= AFFICHAGE APRÈS MODIFICATIONS =========");
+			System.out.println("Indice           Naissance      Cafe");
+			System.out.println("--------------------------------------------------------");
+			for (int i = 0; i < pers.length; i++) {
+				pers[i].afficherLigne(i);
+			}
+
+			// 5. Compter le nombre de personnes nées en 2004
+			int compteur2004 = 0;
+			for (int i = 0; i < pers.length; i++) {
+				if (pers[i].getAnnee() == 2004) {
+					compteur2004++;
+				}
+			}
+			System.out.println("\nNombre de personnes nées en 2004 : " + compteur2004);
+		}
+	}

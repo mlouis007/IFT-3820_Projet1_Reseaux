@@ -1,0 +1,69 @@
+/* Fichier Personne.java
+   Auteur : Michecarde Louis
+   Cours   : IFT 1810 section A
+   Trimestre : H25
+   But du programme : Les fonctions en langage JAVA
+   But du cours : Instructions d affichage et de lecture, affectation et operateurs, la selection avec if et switch, boucle de repetition, etc. 
+   Derniere mise a jour : 01 04 2025           
+*/
+
+
+// ========================== Classe ===========================
+
+public class Personne 
+
+{
+	
+	private String naissance ; // format "jj/mm/aaaa", ex : "25/12/1990"
+	private int nbCafe ; // nb de tasses de café consommé par jour
+	
+	
+	
+	// ============== Constructeur + Parametre ==============
+	// . . .  Constructeurs à écrire . . .
+	
+	
+	// Constructeur 	-	# 1
+	
+	public Personne(String pNaissance, int pNbCafe)
+	
+	{
+		naissance = pNaissance;
+		
+	}
+	{
+		pers1 = new Personne("15/07/1980", 3);
+		pers2 = new Personne("23/04/1975",  ); // par défaut 1 tasse de café
+		pers3 = new Personne("09/11/1982", 5);
+	}
+	
+	
+	
+	
+	
+	// Constructeur 	-	# 2 
+	
+	
+	
+	// ========================== Méthode() ===========================
+	
+	// . . .  Autres méthodes à écrire . . .
+	
+
+
+
+	// ================= Méthode principale (main) - INITIALISATION =================
+	
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+	
+	// ================= Méthode d’accès  - ACCESS =================
+	
+	
+	
+	// ================= Méthode de modification - EDIT =================
+	
+}
+	

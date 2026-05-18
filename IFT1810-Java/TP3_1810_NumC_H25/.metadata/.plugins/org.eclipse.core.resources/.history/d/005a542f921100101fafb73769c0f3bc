@@ -1,0 +1,91 @@
+/* Fichier Personne.java
+   Auteur : Michecarde Louis
+   Cours   : IFT 1810 section A
+   Trimestre : H25
+   But du programme : Les fonctions en langage JAVA
+   But du cours : Instructions d affichage et de lecture, affectation et operateurs, la selection avec if et switch, boucle de repetition, etc. 
+   Derniere mise a jour : 01 04 2025           
+*/
+
+
+// ========================== Classe ===========================
+
+public class Personne {
+
+	private String naissance; // format "jj/mm/aaaa", ex : "25/12/1990"
+	private int nbCafe;       // nombre de tasses de café consommées par jour
+
+	// Constructeur avec 2 paramètres
+	public Personne(String pNaissance, int pNbCafe) {
+		naissance = pNaissance;
+		nbCafe = pNbCafe;
+	}
+
+	// Constructeur avec 1 paramètre : café par défaut = 1
+	public Personne(String pNaissance) {
+		naissance = pNaissance;
+		nbCafe = 1;
+	}
+
+	// Méthode d'affichage formatée
+	public void afficher(String message) {
+		System.out.println(message + " :");
+		System.out.println("   Naissance  : " + getNaissanceFormatee());
+		System.out.println("   Café       : " + nbCafe + " tasse(s) par jour");
+	}
+
+	// Accesseurs
+	public String getNaissance() {
+		return naissance;
+	}
+
+	public int getNbCafe() {
+		return nbCafe;
+	}
+
+	// Méthode pour formater la date "jj/mm/aaaa" → "jj mois aaaa"
+	private String getNaissanceFormatee() {
+		String[] parties = naissance.split("/");
+		String jour = parties[0];
+		String mois = getNomMois(Integer.parseInt(parties[1]));
+		String annee = parties[2];
+		return jour + " " + mois + " " + annee;
+	}
+
+	// Méthode utilitaire pour obtenir le nom du mois
+	private String getNomMois(int mois) {
+		String[] moisNoms = {
+			"janvier", "février", "mars", "avril", "mai", "juin",
+			"juillet", "août", "septembre", "octobre", "novembre", "décembre"
+		};
+		return moisNoms[mois - 1];
+	}
+}
+	
+	
+	
+	
+	
+	
+	// ========================== Méthode() ===========================
+	
+	// . . .  Autres méthodes à écrire . . .
+	
+
+
+
+	// ================= Méthode principale (main) - INITIALISATION =================
+	
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+	
+	// ================= Méthode d’accès  - ACCESS =================
+	
+	
+	
+	// ================= Méthode de modification - EDIT =================
+	
+}
+	

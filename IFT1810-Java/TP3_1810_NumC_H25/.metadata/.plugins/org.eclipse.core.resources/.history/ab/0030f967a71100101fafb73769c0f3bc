@@ -1,0 +1,102 @@
+/* Fichier Personne.java
+   Auteur : Michecarde Louis
+   Cours   : IFT 1810 section A
+   Trimestre : H25
+   But du programme : Les fonctions en langage JAVA
+   But du cours : Instructions d affichage et de lecture, affectation et operateurs, la selection avec if et switch, boucle de repetition, etc. 
+   Derniere mise a jour : 01 04 2025           
+*/
+
+
+// ========================== Classe ===========================
+
+// Classe Personne
+public class Personne {
+
+	private String naissance; // format "jj/mm/aaaa", ex : "25/12/1990"
+	private int nbCafe;       // nombre de tasses de café par jour
+
+	// =================== Constructeurs ===================
+
+	// Constructeur avec 2 paramètres								-	SURCHARGE DE FONCTION
+	public Personne(String pNaissance, int pNbCafe) {
+		naissance = pNaissance;
+		nbCafe = pNbCafe;
+	}
+
+	// Constructeur avec 1 paramètre : nbCafe = 1 par défaut		- 	SURCHARGE DE FONCTION
+	public Personne(String pNaissance) {
+		naissance = pNaissance;
+		nbCafe = 1;
+	}
+	
+	
+	// =================== Méthodes ===================
+	
+	
+	// ========================= Méthodes d’accès - ACCESS =========================
+	// JOUR
+	public int getJour() {
+		return Integer.parseInt(naissance.substring(0,2));
+	}
+	
+	// ANNEE
+	public int getAnnee() {
+		return Integer.parseInt(naissance.substring(6));
+	}
+	
+	// MOIS
+	public int getRangMois() {
+		return Integer.parseInt(naissance.substring(3,5));
+	}
+	
+	// 12 MOIS DE L'ANNEE
+	public String getMois() {
+		String[] nomMois = {"janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre",
+				"octobre", "novembre", "decembre"};
+		return nomMois[getRangMois() - 1];
+				
+		}
+	
+	
+	// Méthode d’affichage du format de la date  		- 		afficher()
+	public void afficher(String en_tete) {
+		System.out.printf("%s:\n", en_tete);
+		System.out.printf("Naissance : %d %s %d\n", getJour(), getMois(), getAnnee());
+		System.out.printf("Cafe  : %d tasse(s) par jour\n", nbCafe);
+		System.out.printf("\n");
+		
+	}
+	
+	
+	// ========================= Méthodes d’accès - ACCESS =========================
+	public static void main(String[] args) {
+		
+		// INSTANCIATION
+		// Créations d'objets - données
+		Personne pers1 = new Personne("15/07/1980", 3);
+		Personne pers2 = new Personne("23/04/1975");	// café par défaut = 1
+		Personne pers3 = new Personne("09/11/1982", 5);
+		pers2.afficher("Informations de la deuxième personne");
+	}
+	
+	
+	 // ================= Méthode principale (main) - INITIALISATION =================
+	
+	
+	
+
+	// =================== Méthodes ===================
+
+
+	// ========================= Méthodes d’accès - ACCESS =========================
+
+
+
+
+	// ====================== Méthodes de modification - MUTATEURS ======================
+
+
+
+
+}

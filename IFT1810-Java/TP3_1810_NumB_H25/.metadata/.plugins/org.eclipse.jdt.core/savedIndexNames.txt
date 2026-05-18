@@ -1,0 +1,4 @@
+INDEX VERSION 1.134+C:\Users\miche\OneDrive - Universite de Montreal\Session Hiver - 2025\IFT1810 - Programmation - Roger-Gaudry (B) Y-117\0 - TPs - 30%\TP3 - 40%\Fichiers - Scripts\TP3_1810_NumB_H25\.metadata\.plugins\org.eclipse.jdt.core
+348371693.index
+1865797976.index
+2636257709.index
