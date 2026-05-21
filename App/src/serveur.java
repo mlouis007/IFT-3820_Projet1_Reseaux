@@ -42,6 +42,7 @@ public class serveur {
             // Boucle infinie: le serveur traite les clients les uns apres les autres.
             while (true) {
 
+                // IP + port
                 Socket socket = server.accept();
                 System.out.println("[SERVEUR] Connexion du client: " + socket.getRemoteSocketAddress());
 
