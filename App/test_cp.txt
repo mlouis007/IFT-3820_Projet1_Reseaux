@@ -1,7 +1,0 @@
-Bonjour serveur,
-Ceci est la ligne 2.
-Stop-and-Wait en action.
-Ligne 4.
-Ligne 5.
-Ligne 5.
-Fin du test.
