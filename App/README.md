@@ -1,4 +1,4 @@
-# IFT-3820 — Projet 1 Réseaux
+# IFT3820 — Projet 1 Réseaux
 
 Projet FTP simplifié en Java, en mode client-serveur console, basé sur le mécanisme Stop-and-Wait.
 
