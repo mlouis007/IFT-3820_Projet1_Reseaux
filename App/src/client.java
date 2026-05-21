@@ -4,52 +4,44 @@ import java.util.Scanner;
 
 /*
  * CLIENT FTP SIMPLIFIE (STOP-AND-WAIT)
+ * Utilisation : lancer le client, saisir l'adresse et le port du serveur,
+ * puis choisir une option du menu.
  */
-
-// Classe client: affiche un menu, envoie les commandes au serveur et execute les echanges reseau.
 public class client {
 
-    // Role: ouvrir le fichier a envoyer depuis le repertoire courant, sinon depuis src/.
-    private static BufferedReader openUploadFile(String fileName) throws FileNotFoundException {
-        // Répertoire courant
-        File local = new File(fileName);
-        // Si le fichier existe dans le repertoire courant, on l'utilise directement.
-        if (local.exists() && local.isFile()) {
-            return new BufferedReader(new FileReader(local));
-        }
-
-        // Répertoire parent (src/)
-        File inSrc = new File("src", fileName);
-        // Sinon, on tente une seconde recherche dans src/.
-        if (inSrc.exists() && inSrc.isFile()) {
-            return new BufferedReader(new FileReader(inSrc));
-        }
-
-        throw new FileNotFoundException(fileName + " introuvable");
-    }
-
-    // Role: afficher le menu, envoyer la commande au serveur et executer les echanges reseau.
     public static void main(String args[]) {
 
-        String host = "localhost";
+        // Variables reseau du client.
+        InetAddress adresse;
         int port = 1500;
 
         System.out.println("\n*** CLIENT FTP ***\n");
 
         Scanner sc = new Scanner(System.in);
 
-        // Si l'utilisateur fournit des arguments, ils remplacent host/port par defaut.
+        try {
+            adresse = InetAddress.getByName("localhost");
+        } catch (UnknownHostException e) {
+            System.out.println("Erreur: adresse locale introuvable.");
+            return;
+        }
+
+        // Configuration adresse/port.
         if (args.length >= 2) {
-            host = args[0];
-            // Tentative de conversion du port fourni en argument.
             try {
                 port = Integer.parseInt(args[1]);
             } catch (NumberFormatException e) {
                 port = 1500;
             }
+
+            try {
+                adresse = InetAddress.getByName(args[0]);
+            } catch (UnknownHostException e) {
+                System.out.println("Adresse serveur invalide. Utilisation de l'adresse par defaut.");
+            }
         }
 
-        // Boucle principale du client: on reaffiche le menu tant que l'utilisateur ne quitte pas.
+        // Menu principal du client.
         while (true) {
 
             System.out.println("******Bienvenue*******");
@@ -65,22 +57,26 @@ public class client {
 
             System.out.println("Vous avez choisi: " + choix);
 
-            // Verification de saisie: seules les options 1 a 4 sont autorisees.
             if (!("1".equals(choix) || "2".equals(choix) || "3".equals(choix) || "4".equals(choix))) {
                 System.out.println("Option invalide");
                 continue;
             }
 
-            // Option 4: sortie explicite de l'application cliente.
+
+            // Option 4 : quitter.
             if ("4".equals(choix)) {
                 System.out.println("Le programme va quitter. Au revoir.");
                 break;
             }
 
-            System.out.print("Entrez l'adresse IP du serveur (defaut: " + host + "): ");
+            System.out.print("Entrez l'adresse IP du serveur (defaut: " + adresse.getHostAddress() + "): ");
             String inputHost = sc.nextLine().trim();
             if (!inputHost.isEmpty()) {
-                host = inputHost;
+                try {
+                    adresse = InetAddress.getByName(inputHost);
+                } catch (UnknownHostException e) {
+                    System.out.println("Adresse serveur invalide. Conservation de l'adresse actuelle.");
+                }
             }
 
             System.out.print("Entrez le port du serveur (defaut: " + port + "): ");
@@ -93,64 +89,61 @@ public class client {
                 }
             }
 
-            // Option 2: demander le nom du fichier a transferer.
+            // Option 2 : saisir le fichier a transferer.
             if ("2".equals(choix)) {
                 System.out.print("Nom du fichier a transferer: ");
                 fileName = sc.nextLine().trim();
-                // Si aucun nom n'est saisi, utiliser le fichier par defaut.
                 if (fileName.isEmpty()) fileName = "test.txt";
                 System.out.println("Debut du transfert du fichier: " + fileName);
             }
 
-            // Bloc reseau principal: ouverture socket + flux d'entree/sortie avec fermeture automatique.
+            // Connexion au serveur et creation des flux.
             try (
-                Socket socket = new Socket(host, port);
-                BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-                PrintWriter out = new PrintWriter(socket.getOutputStream(), true)
+                Socket socketClient = new Socket(adresse, port);
+                BufferedReader input = new BufferedReader(new InputStreamReader(socketClient.getInputStream()));
+                PrintWriter out = new PrintWriter(socketClient.getOutputStream(), true)
             ) {
 
-                System.out.println("[CLIENT] Etablissement de la connexion a " + host + ":" + port + "...");
+                System.out.println("[CLIENT] Etablissement de la connexion a " + adresse.getHostAddress() + ":" + port + "...");
                 System.out.println("[CLIENT] Connexion etablie.");
+                System.out.println("[CLIENT] Adresse distante : " + socketClient.getInetAddress().getHostAddress());
+                System.out.println("[CLIENT] Port distant : " + socketClient.getPort());
+                System.out.println("[CLIENT] Socket distante : " + socketClient.getRemoteSocketAddress());
                 System.out.println("[CLIENT] Attente de confirmation du serveur...");
 
-                String welcome = in.readLine();
-                // Afficher le message de bienvenue serveur seulement s'il a bien ete recu.
+                String welcome = input.readLine();
                 if (welcome != null) System.out.println("[CLIENT] Message de bienvenue recu: " + welcome);
 
                 out.println(choix);
 
-                // TEST CONNEXION
-                // Si l'option 1 est choisie, on demande juste une confirmation au serveur.
+                // Option 1 : tester la connexion.
                 if ("1".equals(choix)) {
                     System.out.println("[CLIENT] Test de connexion en cours...");
-                    System.out.println("[SERVEUR] " + in.readLine());
+                    System.out.println("[SERVEUR] " + input.readLine());
                 }
 
-                // UPLOAD STOP & WAIT
-                // Si l'option 2 est choisie, on lance un transfert fichier en Stop-and-Wait.
+                // Option 2 : transferer un fichier.
                 else if ("2".equals(choix)) {
 
-                    String ready = in.readLine();
+                    String ready = input.readLine();
                     System.out.println("[CLIENT] Reponse serveur: " + ready);
 
                     out.println(fileName);
 
-                    System.out.println("[CLIENT] Nom du fichier de sortie cote serveur: " + in.readLine());
+                    System.out.println("[CLIENT] Nom du fichier de sortie cote serveur: " + input.readLine());
 
-                    // Ouvre le fichier source et garantit sa fermeture en fin de transfert.
                     try (BufferedReader file = openUploadFile(fileName)) {
 
                         String line;
                         int cptTrame = 1;
                         boolean ack5Lost = false;
 
-                        // Stop-and-Wait: envoi ligne par ligne jusqu'a la fin du fichier.
+                        // Stop-and-Wait : envoi ligne par ligne.
                         while ((line = file.readLine()) != null) {
 
                             boolean ackReceived = false;
                             boolean firstSend = true;
 
-                            // Stop-and-Wait: tant que l'ACK n'est pas recu, on retransmet la meme trame.
                             while (!ackReceived) {
 
                                 String trame = (firstSend ? "0" : "1") + line;
@@ -159,13 +152,11 @@ public class client {
                                 out.println(trame);
                                 System.out.println("[CLIENT] Trame " + cptTrame + " envoyee: " + trame);
 
-                                // Attend l'ACK avec timeout pour declencher une retransmission si besoin.
                                 try {
-                                    socket.setSoTimeout(1000);
-                                    String ack = in.readLine();
+                                    socketClient.setSoTimeout(1000);
+                                    String ack = input.readLine();
 
-                                    // Simulation Stop-and-Wait: on simule une perte de l'ACK 5 une seule fois.
-                                    // Le client ne valide pas la trame et la renvoie au tour suivant.
+                                    // ACK / retransmission : perte simulee de l'ACK 5.
                                     if (cptTrame == 5 && !ack5Lost) {
                                         System.out.println("[CLIENT] ACK 5 perdu (simulation).");
                                         System.out.println("[CLIENT] Retransmission de la trame 5.");
@@ -191,11 +182,10 @@ public class client {
                     }
                 }
 
-                // LIST
-                // Si l'option 3 est choisie, on affiche la liste retournee par le serveur.
+                // Option 3 : lister le repertoire courant.
                 else if ("3".equals(choix)) {
                     System.out.println("[CLIENT] Attente de la reponse serveur...");
-                    String rawList = in.readLine();
+                    String rawList = input.readLine();
                     System.out.println("[CLIENT] Liste du repertoire courant du serveur:");
 
                     if (rawList == null || rawList.trim().isEmpty()) {
@@ -220,5 +210,20 @@ public class client {
                 System.out.println("[CLIENT] Deconnexion confirmee.\n");
             }
         }
+    }
+
+    // Ouvrir le fichier a transferer.
+    private static BufferedReader openUploadFile(String fileName) throws FileNotFoundException {
+        File local = new File(fileName);
+        if (local.exists() && local.isFile()) {
+            return new BufferedReader(new FileReader(local));
+        }
+
+        File inSrc = new File("src", fileName);
+        if (inSrc.exists() && inSrc.isFile()) {
+            return new BufferedReader(new FileReader(inSrc));
+        }
+
+        throw new FileNotFoundException(fileName + " introuvable");
     }
 }
