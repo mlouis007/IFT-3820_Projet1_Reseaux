@@ -13,10 +13,10 @@ import java.util.Scanner;
  * - Simulation perte ACK 5
  * ==========================================================
  */
-
+// Classe client : gère le client FTP simplifié
 public class client {
 
-    // Ouvre le fichier a uploader
+    // Méthode utilitaire : ouvre le fichier à uploader sur le serveur
     private static BufferedReader openUploadFile(String fileName) throws FileNotFoundException {
         File local = new File(fileName);
         if (local.exists() && local.isFile()) {
@@ -31,14 +31,17 @@ public class client {
         throw new FileNotFoundException(fileName + " introuvable (essayes: ./" + fileName + " puis ./src/" + fileName + ")");
     }
 
-    // Fonction principale
+    // Fonction principale : lance le client et gère le menu utilisateur
     public static void main(String args[]) {
 
+        // Attribut : adresse IP du serveur
         String host = "localhost";
+        // Attribut : port du serveur
         int port = 1500;
 
         System.out.println("\n*** CLIENT FTP ***\n");
 
+        // Scanner pour la saisie utilisateur
         Scanner sc = new Scanner(System.in);
 
         // Permet de specifier IP et port du serveur
@@ -91,12 +94,12 @@ public class client {
                 }
             }
 
+            // Connexion et communication avec le serveur
             try (
                 Socket socket = new Socket(host, port);
                 BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
                 PrintWriter out = new PrintWriter(socket.getOutputStream(), true)
             ) {
-                socket.setSoTimeout(1000);
                 System.out.println("[CLIENT] Connexion etablie vers " + host + ":" + port);
 
                 String welcome = in.readLine();
@@ -107,13 +110,13 @@ public class client {
                 out.println(choix);
                 System.out.println("[CLIENT] Commande envoyee: " + choix);
 
-                // 1. TEST CONNEXION
+                // Commande 1 : test de connexion
                 if ("1".equals(choix)) {
                     String reponse = in.readLine();
                     System.out.println("[SERVEUR] " + reponse);
                 }
 
-                // 2. UPLOAD FICHIER (STOP & WAIT)
+                // Commande 2 : upload de fichier (stop & wait)
                 else if ("2".equals(choix)) {
 
                     String ready = in.readLine();
@@ -131,6 +134,7 @@ public class client {
                         System.out.println("[SERVEUR] " + targetFile);
                     }
 
+                    // Lecture et envoi du fichier ligne par ligne
                     try (BufferedReader file = openUploadFile(fileName)) {
                         String line;
                         int cptTrame = 1;
@@ -153,6 +157,8 @@ public class client {
                                 System.out.println("[CLIENT] Trame " + cptTrame + " envoyee: " + trame);
 
                                 try {
+                                    // Temporisateur de 1000 ms pour attendre l'ACK
+                                    socket.setSoTimeout(1000);
                                     String ack = in.readLine();
 
                                     // Simulation perte ACK 5
@@ -178,7 +184,7 @@ public class client {
                     }
                 }
 
-                // 3. LISTE SERVEUR
+                // Commande 3 : liste des fichiers du serveur
                 else if ("3".equals(choix)) {
                     String liste = in.readLine();
                     System.out.println("[CLIENT] Liste du repertoire courant du serveur:");
@@ -195,7 +201,7 @@ public class client {
                     }
                 }
 
-                // 4. QUITTER
+                // Commande 4 : quitter
                 else if ("4".equals(choix)) {
                     System.out.println("Au revoir");
                     break;

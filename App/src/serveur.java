@@ -3,36 +3,37 @@ import java.io.*;
 import java.io.File;
 
 /*
- * ==========================================================
  * SERVEUR FTP SIMPLIFIE (STOP-AND-WAIT)
- * ==========================================================
  * Rôle :
  * - Accepter un client TCP
- * - Traiter 3 commandes :
- *      1 → test connexion
- *      2 → transfert fichier
- *      3 → liste répertoire
- *      4 → quitter
- * ==========================================================
+ * - Traiter 4 commandes :
+ *      1 - test connexion
+ *      2 - transfert fichier
+ *      3 - liste répertoire
+ *      4 - quitter
  */
 
+// Classe serveur : gère le serveur FTP simplifié
 public class serveur {
 
-    private static String buildCopyFileName(String originalName) {
-        int dot = originalName.lastIndexOf('.');
-        if (dot > 0) {
-            return originalName.substring(0, dot) + "_cp" + originalName.substring(dot);
+    // Méthode extension de nom de fichier pour créer une copie
+    private static String genererNomFichierCopie(String nomOriginal) {
+        int point = nomOriginal.lastIndexOf('.');
+        if (point > 0) {
+            return nomOriginal.substring(0, point) + "_cp" + nomOriginal.substring(point);
         }
-        return originalName + "_cp";
+        return nomOriginal + "_cp";
     }
 
+    // Fonction principale : démarre le serveur et traite les commandes clients
     public static void main(String args[]) {
 
+        // Attribut : port d'écoute du serveur
         int port = 1500;
 
         System.out.println("\n*** SERVEUR FTP ***\n");
 
-        // Lecture du port (optionnel)
+        // Vérification du port passé en argument
         if (args.length == 1) {
             try {
                 port = Integer.parseInt(args[0]);
@@ -41,43 +42,46 @@ public class serveur {
             }
         }
 
+        // Démarrage du serveur
         try {
 
-            // Création serveur TCP
+            // Création du serveur TCP
             ServerSocket server = new ServerSocket(port);
             System.out.println("Serveur en ecoute sur port " + port);
 
-            // Boucle principale serveur
+            // Boucle principale du serveur : attend et traite les clients
             while (true) {
 
+                // Socket client accepté
                 Socket socket = server.accept();
                 System.out.println("[SERVEUR] Client connecte: " + socket.getRemoteSocketAddress());
 
+                // Flux d'entrée du client
                 BufferedReader in = new BufferedReader(
                     new InputStreamReader(socket.getInputStream())
                 );
-
+                // Flux de sortie vers le client
                 PrintWriter out = new PrintWriter(
                     socket.getOutputStream(), true
                 );
 
-                // Message exige: envoye a chaque nouvelle connexion
+                // Message de bienvenue envoyé à chaque nouvelle connexion
                 out.println("Connexion reussie. Bienvenue !");
                 System.out.println("[SERVEUR] Message de bienvenue envoye");
 
 
-                // Lecture commande client
+                // Lecture de la commande du client
                 String cmd = in.readLine();
                 System.out.println("[SERVEUR] Commande recue: " + cmd);
 
-                // 1. TEST CONNEXION
+                // Commande 1 : test de connexion
                 if ("1".equals(cmd)) {
                     out.println("Test de connexion OK");
                     System.out.println("[SERVEUR] Reponse test envoyee");
                 }
 
-                // 2. TRANSFERT FICHIER (STOP & WAIT)
-                  else if ("2".equals(cmd)) {
+                // Commande 2 : transfert de fichier (stop & wait)
+                else if ("2".equals(cmd)) {
 
                     out.println("READY");
                     System.out.println("[SERVEUR] READY envoye");
@@ -87,15 +91,19 @@ public class serveur {
                         sourceName = "test.txt";
                     }
 
-                    String targetName = buildCopyFileName(sourceName.trim());
+                    // Nom du fichier cible (copie)
+                    String targetName = genererNomFichierCopie(sourceName.trim());
                     out.println("Copie distante: " + targetName);
                     System.out.println("[SERVEUR] Copie cible: " + targetName);
 
+                    // Writer pour écrire le fichier reçu
                     BufferedWriter writer = new BufferedWriter(
                         new FileWriter(targetName)
                     );
 
+                    // Compteur de trames
                     int cptTrame = 1;
+                    // Simulation de perte de trame 2
                     boolean trame2Perdue = false;
 
                     // Lecture des trames
@@ -132,7 +140,7 @@ public class serveur {
                     System.out.println("Fichier recu complet");
                 }
 
-                // 3. LISTE REPERTOIRE
+                // Commande 3 : liste du répertoire
                 else if ("3".equals(cmd)) {
 
                     File dir = new File(".");
@@ -152,12 +160,12 @@ public class serveur {
                     System.out.println("[SERVEUR] Liste repertoire envoyee");
                 }
 
-                // 4. QUITTER
+                // Commande 4 : quitter
                 else if ("4".equals(cmd)) {
                     System.out.println("[SERVEUR] Requete quitter recue");
                 }
 
-                // Fermeture connexion client
+                // Fermeture de la connexion client
                 socket.close();
                 System.out.println("[SERVEUR] Connexion fermee\n");
             }
