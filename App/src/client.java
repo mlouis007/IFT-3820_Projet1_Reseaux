@@ -16,6 +16,22 @@ import java.util.Scanner;
 
 public class client {
 
+    // Ouvre le fichier a uploader
+    private static BufferedReader openUploadFile(String fileName) throws FileNotFoundException {
+        File local = new File(fileName);
+        if (local.exists() && local.isFile()) {
+            return new BufferedReader(new FileReader(local));
+        }
+
+        File inSrc = new File("src", fileName);
+        if (inSrc.exists() && inSrc.isFile()) {
+            return new BufferedReader(new FileReader(inSrc));
+        }
+
+        throw new FileNotFoundException(fileName + " introuvable (essayes: ./" + fileName + " puis ./src/" + fileName + ")");
+    }
+
+    // Fonction principale
     public static void main(String args[]) {
 
         String host = "localhost";
@@ -25,121 +41,171 @@ public class client {
 
         Scanner sc = new Scanner(System.in);
 
-        try {
-            // -----------------------------
-            // Connexion serveur
-            // -----------------------------
-            Socket socket = new Socket(host, port);
+        // Permet de specifier IP et port du serveur
+        if (args.length >= 2) {
+            host = args[0];
+            try {
+                port = Integer.parseInt(args[1]);
+            } catch (NumberFormatException e) {
+                System.out.println("Port invalide, utilisation du port par defaut 1500");
+                port = 1500;
+            }
+        } else {
+            System.out.print("Adresse IP du serveur (defaut: localhost): ");
+            String hostInput = sc.nextLine().trim();
+            if (!hostInput.isEmpty()) {
+                host = hostInput;
+            }
 
-            // Timeout pour Stop-and-Wait
-            socket.setSoTimeout(1000);
+            System.out.print("Port du serveur (defaut: 1500): ");
+            String portInput = sc.nextLine().trim();
+            if (!portInput.isEmpty()) {
+                try {
+                    port = Integer.parseInt(portInput);
+                } catch (NumberFormatException e) {
+                    System.out.println("Port invalide, utilisation du port par defaut 1500");
+                    port = 1500;
+                }
+            }
+        }
 
-            BufferedReader in = new BufferedReader(
-                new InputStreamReader(socket.getInputStream())
-            );
+        // MENU PRINCIPAL
+        while (true) {
 
-            PrintWriter out = new PrintWriter(
-                socket.getOutputStream(), true
-            );
+            System.out.println("\n1.Test  2.Upload  3.List  4.Quit");
+            System.out.print("> ");
 
-            // =====================================================
-            // MENU PRINCIPAL
-            // =====================================================
-            while (true) {
+            String choix = sc.nextLine().trim();
+            String fileName = null;
 
-                System.out.println("\n1.Test  2.Upload  3.List  4.Quit");
-                System.out.print("> ");
+            if (!("1".equals(choix) || "2".equals(choix) || "3".equals(choix) || "4".equals(choix))) {
+                System.out.println("Option invalide");
+                continue;
+            }
 
-                String choix = sc.nextLine();
-                out.println(choix);
+            if ("2".equals(choix)) {
+                System.out.print("Nom du fichier a transferer (ex: test.txt): ");
+                fileName = sc.nextLine().trim();
+                if (fileName.isEmpty()) {
+                    fileName = "test.txt";
+                }
+            }
 
-                // =================================================
-                // 1. TEST CONNEXION
-                // =================================================
-                if ("1".equals(choix)) {
-                    System.out.println(in.readLine());
+            try (
+                Socket socket = new Socket(host, port);
+                BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+                PrintWriter out = new PrintWriter(socket.getOutputStream(), true)
+            ) {
+                socket.setSoTimeout(1000);
+                System.out.println("[CLIENT] Connexion etablie vers " + host + ":" + port);
+
+                String welcome = in.readLine();
+                if (welcome != null) {
+                    System.out.println("[SERVEUR] " + welcome);
                 }
 
-                // =================================================
+                out.println(choix);
+                System.out.println("[CLIENT] Commande envoyee: " + choix);
+
+                // 1. TEST CONNEXION
+                if ("1".equals(choix)) {
+                    String reponse = in.readLine();
+                    System.out.println("[SERVEUR] " + reponse);
+                }
+
                 // 2. UPLOAD FICHIER (STOP & WAIT)
-                // =================================================
                 else if ("2".equals(choix)) {
 
-                    BufferedReader file = new BufferedReader(
-                        new FileReader("test.txt")
-                    );
+                    String ready = in.readLine();
+                    if (!"READY".equals(ready)) {
+                        System.out.println("Serveur non pret pour l'upload");
+                        continue;
+                    }
+                    System.out.println("[SERVEUR] READY");
 
-                    System.out.println(in.readLine()); // READY
+                    out.println(fileName);
+                    System.out.println("[CLIENT] Nom de fichier envoye: " + fileName);
 
-                    String line;
-                    int seq = 0;
-                    boolean ack5Lost = false;
+                    String targetFile = in.readLine();
+                    if (targetFile != null) {
+                        System.out.println("[SERVEUR] " + targetFile);
+                    }
 
-                    // Lecture fichier ligne par ligne
-                    while ((line = file.readLine()) != null) {
+                    try (BufferedReader file = openUploadFile(fileName)) {
+                        String line;
+                        int cptTrame = 1;
+                        boolean ack5Lost = false;
 
-                        String frame = seq + "|" + line;
+                        // Lecture fichier ligne par ligne
+                        while ((line = file.readLine()) != null) {
 
-                        boolean ackReceived = false;
+                            boolean ackReceived = false;
+                            boolean firstSend = true;
 
-                        // -----------------------------------------
-                        // STOP & WAIT : attendre ACK ou timeout
-                        // -----------------------------------------
-                        while (!ackReceived) {
+                            // STOP & WAIT : attendre ACK ou timeout
+                            while (!ackReceived) {
 
-                            out.println(frame);
-                            System.out.println("Envoye: " + frame);
+                                // 0 = premiere transmission, 1 = retransmission
+                                String trame = (firstSend ? "0" : "1") + line;
+                                firstSend = false;
 
-                            try {
-                                String ack = in.readLine();
+                                out.println(trame);
+                                System.out.println("[CLIENT] Trame " + cptTrame + " envoyee: " + trame);
 
-                                // Simulation perte ACK 5
-                                if ("ACK|5".equals(ack) && !ack5Lost) {
-                                    System.out.println("ACK 5 PERDU (simulation)");
-                                    ack5Lost = true;
-                                    continue;
+                                try {
+                                    String ack = in.readLine();
+
+                                    // Simulation perte ACK 5
+                                    if (("ACK|" + cptTrame).equals(ack) && cptTrame == 5 && !ack5Lost) {
+                                        System.out.println("[CLIENT] ACK 5 PERDU (simulation)");
+                                        ack5Lost = true;
+                                        continue;
+                                    }
+
+                                    System.out.println("[CLIENT] ACK recu: " + ack);
+                                    ackReceived = true;
+
+                                } catch (SocketTimeoutException e) {
+                                    System.out.println("[CLIENT] Timeout 1000 ms -> retransmission trame " + cptTrame);
                                 }
-
-                                System.out.println("ACK recu: " + ack);
-                                ackReceived = true;
-
-                            } catch (SocketTimeoutException e) {
-                                System.out.println("Timeout → retransmission");
                             }
+
+                            cptTrame++;
                         }
 
-                        // alternance 0 / 1
-                        seq = 1 - seq;
+                        out.println("EOF");
+                        System.out.println("[CLIENT] Fin de fichier envoyee (EOF)");
                     }
-
-                    file.close();
-                    out.println("EOF");
                 }
 
-                // =================================================
                 // 3. LISTE SERVEUR
-                // =================================================
                 else if ("3".equals(choix)) {
+                    String liste = in.readLine();
+                    System.out.println("[CLIENT] Liste du repertoire courant du serveur:");
 
-                    String line;
-                    while (!(line = in.readLine()).equals("END")) {
-                        System.out.println(line);
+                    if (liste == null || liste.isEmpty()) {
+                        System.out.println("(Aucun fichier)");
+                    } else {
+                        String[] fichiers = liste.split("\\t");
+                        for (String f : fichiers) {
+                            if (!f.isEmpty()) {
+                                System.out.println(f);
+                            }
+                        }
                     }
                 }
 
-                // =================================================
                 // 4. QUITTER
-                // =================================================
                 else if ("4".equals(choix)) {
                     System.out.println("Au revoir");
                     break;
                 }
+
+            } catch (Exception e) {
+                System.out.println("Erreur: " + e);
+            } finally {
+                System.out.println("[CLIENT] Connexion fermee\n");
             }
-
-            socket.close();
-
-        } catch (Exception e) {
-            System.out.println("Erreur: " + e);
         }
     }
 }
