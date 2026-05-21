@@ -5,7 +5,7 @@ Projet FTP simplifié en Java, en mode client-serveur console, basé sur le méc
 ## Structure du projet
 
 ```text
-IFT-3820_Projet1_Reseaux/
+IFT3820_Projet1_Reseaux/
 |
 |-- src/
 |   |-- client.java
