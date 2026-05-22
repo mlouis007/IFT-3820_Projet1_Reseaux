@@ -1,6 +1,6 @@
-# IFT3820 — Projet 1 Réseaux
+# IFT3820 - Projet 1 Reseaux
 
-Projet FTP simplifié en Java, en mode client-serveur console, basé sur le mécanisme Stop-and-Wait.
+Projet FTP simplifie en Java, en mode client-serveur console, base sur Stop-and-Wait.
 
 ## Structure du projet
 
@@ -21,46 +21,45 @@ IFT3820_Projet1_Reseaux/
 `-- ...
 ```
 
-## Fichiers Java attendus
+## Roles des fichiers
 
 ### client.java
 
-Responsabilités :
+Responsabilites :
 
 * afficher le menu interactif ;
-* demander l’adresse IP et le port du serveur ;
-* ouvrir une connexion TCP pour chaque option ;
-* envoyer la commande choisie au serveur ;
-* transférer un fichier ligne par ligne avec Stop-and-Wait ;
-* gérer un temporisateur de 1000 ms ;
-* retransmettre une trame en cas d’expiration du temporisateur ;
-* afficher les réponses du serveur ;
+* demander l'adresse IP et le port ;
+* ouvrir une connexion TCP par option ;
+* envoyer la commande choisie ;
+* transferer un fichier ligne par ligne (Stop-and-Wait) ;
+* appliquer un temporisateur de 1000 ms ;
+* retransmettre en cas d'expiration ;
+* afficher les reponses du serveur ;
 * fermer proprement la connexion.
 
 ### serveur.java
 
-Responsabilités :
+Responsabilites :
 
-* écouter en permanence sur le port configuré ;
+* ecouter en permanence sur le port configure ;
 * accepter les connexions client ;
 * traiter une commande par connexion ;
 * envoyer un message de bienvenue ;
 * recevoir un fichier avec Stop-and-Wait ;
-* acquitter chaque trame reçue ;
-* simuler la perte de la deuxième trame ;
-* envoyer la liste du répertoire courant ;
-* confirmer la déconnexion ;
+* acquitter chaque trame recue ;
+* simuler la perte de la deuxieme trame ;
+* envoyer la liste du repertoire courant ;
 * fermer proprement la connexion client.
 
 ## Protocole réseau
 
-### Commandes client vers serveur
+### Commandes client -> serveur
 
 ```text
-1                         Tester la connexion
-2|fichier_source|fichier_destination   Transférer un fichier
-3                         Lister le répertoire courant du serveur
-BYE                       Fermer proprement la connexion
+1   Tester la connexion
+2   Transferer un fichier
+3   Lister le repertoire courant du serveur
+4   Quitter le client
 ```
 
 ### Format des trames
@@ -77,22 +76,22 @@ Exemple :
 1Bonjour serveur
 ```
 
-Le serveur retire le premier caractère avant d’écrire la ligne dans le fichier destination.
+Le serveur retire le premier caractere avant d'ecrire la ligne dans le fichier destination.
 
 ## Simulations obligatoires
 
-* La deuxième trame est perdue côté serveur lors de sa première réception.
-* L’acquittement de la cinquième trame est perdu côté client lors de sa première réception.
+* La deuxieme trame est perdue cote serveur lors de sa premiere reception.
+* L'acquittement de la cinquieme trame est perdu cote client lors de sa premiere reception.
 
 ## Compilation
 
-### Option A - Depuis le repertoire `App`
+### Option A - Depuis le repertoire App
 
 ```bash
 javac -d bin src/client/client.java src/srv/serveur.java
 ```
 
-### Option B - Depuis la racine `IFT3820_Projet1_Reseaux`
+### Option B - Depuis la racine IFT3820_Projet1_Reseaux
 
 ```bash
 javac -d App/bin App/src/client/client.java App/src/srv/serveur.java
@@ -100,7 +99,7 @@ javac -d App/bin App/src/client/client.java App/src/srv/serveur.java
 
 ## Exécution
 
-### Option A - Depuis le repertoire `App`
+### Option A - Depuis le repertoire App
 
 Lancer le serveur :
 
@@ -114,7 +113,7 @@ Lancer le client dans un autre terminal :
 java -cp bin client
 ```
 
-### Option B - Depuis la racine `IFT3820_Projet1_Reseaux`
+### Option B - Depuis la racine IFT3820_Projet1_Reseaux
 
 Lancer le serveur :
 
@@ -130,16 +129,16 @@ java -cp App/bin client
 
 ## Notes
 
-* `test_cp.txt` ne doit pas etre dans la structure initiale : il est genere apres un transfert reussi.
-* Le fichier de destination est cree dans le repertoire de travail du serveur (le dossier depuis lequel la commande `java ... serveur` est lancee).
+* test_cp.txt ne doit pas etre present dans la structure initiale : il est genere apres un transfert reussi.
+* Le fichier de destination est cree dans src/srv (ou App/src/srv si le serveur est lance depuis la racine), au meme niveau que serveur.java.
 
 ## Validation
 
-À vérifier :
+Verifier :
 
-* l’option 1 établit une connexion et reçoit le message de bienvenue ;
-* l’option 2 transfère `test.txt` vers `test_cp.txt` ;
+* l'option 1 etablit une connexion et recoit le message de bienvenue ;
+* l'option 2 transfere test.txt vers test_cp.txt ;
 * la trame 2 provoque une retransmission ;
-* la trame 5 provoque une retransmission à cause de la perte simulée de l’ACK ;
-* l’option 3 affiche le contenu du répertoire courant du serveur ;
-* chaque connexion est fermée proprement.
+* la trame 5 provoque une retransmission a cause de la perte simulee de l'ACK ;
+* l'option 3 affiche le contenu du repertoire courant du serveur ;
+* chaque connexion est fermee proprement.

@@ -78,8 +78,13 @@ public class serveur {
                     String targetName = genererNomFichierCopie(sourceName.trim());
                     out.println(targetName);
 
+                    // Transfert du fichier dans le même dossier que serveur.java
+                    File dossierReception = resoudreDossierReception();
+                    File fichierSortie = new File(dossierReception, targetName);
+                    System.out.println("[SERVEUR] Fichier de sortie: " + fichierSortie.getPath());
+
                     BufferedWriter writer = new BufferedWriter(
-                        new FileWriter(targetName)
+                        new FileWriter(fichierSortie)
                     );
 
                     int cptTrame = 1;
@@ -200,5 +205,20 @@ public class serveur {
             return nomOriginal.substring(0, point) + "_cp" + nomOriginal.substring(point);
         }
         return nomOriginal + "_cp";
+    }
+
+    // Ecrire les fichiers recus dans le meme dossier source que serveur.java.
+    private static File resoudreDossierReception() {
+        File dossierApp = new File("src", "srv");
+        if (dossierApp.exists() && dossierApp.isDirectory()) {
+            return dossierApp;
+        }
+
+        File dossierRacine = new File("App/src/srv");
+        if (dossierRacine.exists() && dossierRacine.isDirectory()) {
+            return dossierRacine;
+        }
+
+        return new File(".");
     }
 }
