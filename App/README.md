@@ -91,12 +91,6 @@ Le serveur retire le premier caractere avant d'ecrire la ligne dans le fichier d
 javac -d bin src/client/client.java src/srv/serveur.java
 ```
 
-### Option B - Depuis la racine IFT3820_Projet1_Reseaux
-
-```bash
-javac -d App/bin App/src/client/client.java App/src/srv/serveur.java
-```
-
 ## Exécution
 
 ### Option A - Depuis le repertoire App
@@ -111,14 +105,6 @@ Lancer le client dans un autre terminal :
 
 ```bash
 java -cp bin client
-```
-
-### Option B - Depuis la racine IFT3820_Projet1_Reseaux
-
-Lancer le serveur :
-
-```bash
-java -cp App/bin serveur 1500
 ```
 
 Lancer le client dans un autre terminal :
