@@ -6,17 +6,20 @@ Projet FTP simplifié en Java, en mode client-serveur console, basé sur le méc
 
 ```text
 IFT3820_Projet1_Reseaux/
-|
-|-- src/
-|   |-- client.java
-|   |-- serveur.java
-|   `-- test.txt
-|
-|-- bin/
-|
+|-- App/
+|   |-- README.md
+|   |-- bin/
+|   |   |-- client.class
+|   |   `-- serveur.class
+|   `-- src/
+|       |-- client/
+|       |   |-- client.java
+|       |   `-- test.txt
+|       `-- srv/
+|           `-- serveur.java
 |-- README.md
-`-- .gitignore
-````
+`-- ...
+```
 
 ## Fichiers Java attendus
 
@@ -83,13 +86,21 @@ Le serveur retire le premier caractère avant d’écrire la ligne dans le fichi
 
 ## Compilation
 
-Depuis la racine du projet :
+### Option A - Depuis le repertoire `App`
 
 ```bash
-javac -d bin src/client.java src/serveur.java
+javac -d bin src/client/client.java src/srv/serveur.java
+```
+
+### Option B - Depuis la racine `IFT3820_Projet1_Reseaux`
+
+```bash
+javac -d App/bin App/src/client/client.java App/src/srv/serveur.java
 ```
 
 ## Exécution
+
+### Option A - Depuis le repertoire `App`
 
 Lancer le serveur :
 
@@ -103,6 +114,25 @@ Lancer le client dans un autre terminal :
 java -cp bin client
 ```
 
+### Option B - Depuis la racine `IFT3820_Projet1_Reseaux`
+
+Lancer le serveur :
+
+```bash
+java -cp App/bin serveur 1500
+```
+
+Lancer le client dans un autre terminal :
+
+```bash
+java -cp App/bin client
+```
+
+## Notes
+
+* `test_cp.txt` ne doit pas etre dans la structure initiale : il est genere apres un transfert reussi.
+* Le fichier de destination est cree dans le repertoire de travail du serveur (le dossier depuis lequel la commande `java ... serveur` est lancee).
+
 ## Validation
 
 À vérifier :
@@ -113,8 +143,3 @@ java -cp bin client
 * la trame 5 provoque une retransmission à cause de la perte simulée de l’ACK ;
 * l’option 3 affiche le contenu du répertoire courant du serveur ;
 * chaque connexion est fermée proprement.
-
-```
-
-À noter : ne mets pas `test_cp.txt` dans la structure initiale, car c’est un fichier généré par le serveur après transfert.
-```
