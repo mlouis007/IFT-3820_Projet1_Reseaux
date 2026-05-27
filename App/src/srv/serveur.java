@@ -195,7 +195,7 @@ public class serveur {
         }
     }
 
-    // Generer le nom du fichier copie
+    // Generer le nom du fichier copier/tranférer sur le serveur
     private static String genererNomFichierCopie(String nomOriginal) {
         int point = nomOriginal.lastIndexOf('.');
         if (point > 0) {
