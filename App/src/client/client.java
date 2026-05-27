@@ -9,16 +9,22 @@ import java.util.Scanner;
  */
 public class client {
 
+    // Repertoire local de base pour les fichiers a transferer sur le serveur
+    private static final String UPLOAD_DIRECTORY = "/App/src/client";
+
     public static void main(String args[]) {
 
         // Initialisation des parametres reseau du client
-        InetAddress adresse;
+        final String adresseParDefaut = "127.0.0.1";
+        InetAddress adresseCourante;
         int port = 1500;
 
         System.out.println("\n*** CLIENT FTP ***\n");
 
+        // Scanner pour la saisie utilisateur
         Scanner sc = new Scanner(System.in);
 
+        // Variables de connexion et d'echange avec le serveur
         Socket socketClient = null;
         BufferedReader input = null;
         PrintWriter out = null;
@@ -26,7 +32,7 @@ public class client {
 
         // Initialisation de l'adresse locale par defaut
         try {
-            adresse = InetAddress.getByName("localhost");
+            adresseCourante = InetAddress.getByName(adresseParDefaut);
         } catch (UnknownHostException e) {
             System.out.println("Erreur: adresse locale introuvable.");
             return;
@@ -41,7 +47,7 @@ public class client {
             }
 
             try {
-                adresse = InetAddress.getByName(args[0]);
+                adresseCourante = InetAddress.getByName(args[0]);
             } catch (UnknownHostException e) {
                 System.out.println("Adresse serveur invalide. Utilisation de l'adresse par defaut.");
             }
@@ -94,11 +100,11 @@ public class client {
             // Option 1 : connexion
             // Saisie ou mise a jour des parametres de connexion
             if ("1".equals(choix)) {
-                System.out.print("Entrez l'adresse IP du serveur (defaut: " + adresse.getHostAddress() + "): ");
+                System.out.print("Entrez l'adresse IP du serveur (defaut: " + adresseParDefaut + "): ");
                 String inputHost = sc.nextLine().trim();
                 if (!inputHost.isEmpty()) {
                     try {
-                        adresse = InetAddress.getByName(inputHost);
+                        adresseCourante = InetAddress.getByName(inputHost);
                     } catch (UnknownHostException e) {
                         System.out.println("Adresse serveur invalide. Conservation de l'adresse actuelle.");
                     }
@@ -134,12 +140,12 @@ public class client {
                         socketClient.close();
                     }
 
-                    socketClient = new Socket(adresse, port);
+                    socketClient = new Socket(adresseCourante, port);
                     input = new BufferedReader(new InputStreamReader(socketClient.getInputStream()));
                     out = new PrintWriter(socketClient.getOutputStream(), true);
                     connecte = true;
 
-                    System.out.println("[CLIENT] Etablissement de la connexion a " + adresse.getHostAddress() + ":" + port + "...");
+                    System.out.println("[CLIENT] Etablissement de la connexion a " + adresseCourante.getHostAddress() + ":" + port + "...");
                     System.out.println("[CLIENT] Connexion etablie.");
                     System.out.println("[CLIENT] Adresse distante : " + socketClient.getInetAddress().getHostAddress());
                     System.out.println("[CLIENT] Port distant : " + socketClient.getPort());
@@ -259,16 +265,12 @@ public class client {
 
     // Ouverture du fichier local a transferer
     private static BufferedReader openUploadFile(String fileName) throws FileNotFoundException {
-        File local = new File(fileName);
-        if (local.exists() && local.isFile()) {
-            return new BufferedReader(new FileReader(local));
+        File dossierClient = new File(UPLOAD_DIRECTORY);
+        File fichierUpload = new File(dossierClient, fileName);
+        if (fichierUpload.exists() && fichierUpload.isFile()) {
+            return new BufferedReader(new FileReader(fichierUpload));
         }
 
-        File inSrc = new File("src", fileName);
-        if (inSrc.exists() && inSrc.isFile()) {
-            return new BufferedReader(new FileReader(inSrc));
-        }
-
-        throw new FileNotFoundException(fileName + " introuvable");
+        throw new FileNotFoundException(fichierUpload.getPath() + " introuvable");
     }
 }
