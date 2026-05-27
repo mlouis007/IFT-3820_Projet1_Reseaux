@@ -78,6 +78,26 @@ Exemple :
 
 Le serveur retire le premier caractere avant d'ecrire la ligne dans le fichier destination.
 
+### Clarification sur le terme trame
+
+Dans ce projet Java, le mot trame ne designe pas une vraie trame Ethernet.
+Ici, une trame correspond a une ligne de texte transmise via TCP et lue avec readLine().
+
+Cote serveur, le traitement est le suivant :
+
+* recevoir les lignes envoyees par le client ;
+* enlever le premier caractere (identifiant de trame) ;
+* ecrire les donnees dans le fichier de destination ;
+* envoyer un ACK (accuse de reception) ;
+* simuler la perte et la retransmission (Stop-and-Wait).
+
+Important :
+
+* les vraies trames Ethernet (MAC, FCS, etc.) sont gerees automatiquement par le reseau ;
+* ce projet realise une simulation pedagogique du comportement d'un protocole reseau au niveau applicatif.
+
+En bref : ce code simule un protocole reseau avec des messages texte, pas des trames Ethernet reelles.
+
 ## Simulations obligatoires
 
 * La deuxieme trame est perdue cote serveur lors de sa premiere reception.
