@@ -116,7 +116,8 @@ public class serveur {
 
                                 writer.write(donnees);
                                 writer.newLine();
-                                System.out.println("[SERVEUR] Trame ecrite dans le fichier.");
+                                int tailleEcrite = donnees.length() + System.lineSeparator().length();
+                                System.out.println("[SERVEUR] Ecriture de la trame (" + tailleEcrite + " octets) dans le fichier.");
 
                                 out.println("ACK|" + numeroTrame);
                                 System.out.println("[SERVEUR] Envoi d'acquittement...");
@@ -150,7 +151,7 @@ public class serveur {
                                 String type = fichier.isDirectory() ? "repertoire" : "fichier";
                                 String ligneListe = fichier.getName() + " (" + type + ")";
                                 out.println(ligneListe);
-                                tailleDonneesEnvoyees += ligneListe.length();
+                                tailleDonneesEnvoyees += ligneListe.length() + System.lineSeparator().length();
                                 if (fichier.isDirectory()) {
                                     nbRepertoires++;
                                 } else {
@@ -162,7 +163,7 @@ public class serveur {
 
                         System.out.println("[SERVEUR] Envoi de la liste vers le client.");
                         System.out.println("[SERVEUR] " + nbRepertoires + " repertoire(s) et " + nbFichiers + " fichier(s) detectes.");
-                        System.out.println("[SERVEUR] Taille des donnees envoyees : " + tailleDonneesEnvoyees + " caracteres.");
+                        System.out.println("[SERVEUR] size " + tailleDonneesEnvoyees);
                         System.out.println("[SERVEUR] Attente d'acquittement du client...");
                         String acquittementListe = input.readLine();
                         if ("ACK_LIST".equals(acquittementListe)) {
