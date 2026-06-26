@@ -66,7 +66,7 @@ public class client {
             }
 
             System.out.println("Vous avez choisi: " + choix);
-
+            // Quitter l'application
             if (choix == 4) {
                 System.out.println("Le programme va quitter. Au revoir.");
                 sc.close();
@@ -122,6 +122,7 @@ public class client {
                 out.println(choix);
 
                 switch (choix) {
+                    // Commande 1: Test de connexion
                     case 1:
                         String reponse = input.readLine();
                         if (reponse != null) {
@@ -129,6 +130,7 @@ public class client {
                         }
                         break;
 
+                    // Commande 2: Transferer un fichier vers le serveur
                     case 2:
                         String pret = input.readLine();
                         System.out.println("[CLIENT] Reponse serveur: " + pret);
@@ -186,13 +188,18 @@ public class client {
                         }
                         break;
 
+                    // Commande 3: Liste des fichiers du repertoire courant du serveur
                     case 3:
                         System.out.println("[CLIENT] Attente de la reponse serveur...");
                         System.out.println("[CLIENT] Liste du repertoire courant du serveur:");
 
                         while (true) {
                             String ligne = input.readLine();
-                            if (ligne == null || "LIST_END".equals(ligne)) {
+                            if (ligne == null) {
+                                System.out.println("[CLIENT] Connexion interrompue avant LIST_END.");
+                                break;
+                            }
+                            if ("LIST_END".equals(ligne)) {
                                 break;
                             }
                             if (!ligne.trim().isEmpty()) {
@@ -201,13 +208,14 @@ public class client {
                         }
 
                         out.println("ACK_LIST");
-                        System.out.println("[CLIENT] Acquittement envoye au serveur.");
+                        System.out.println("[CLIENT] ACK_LIST envoye au serveur.");
                         break;
 
                     default:
                         break;
                 }
 
+            // Gestion des exceptions et fermeture des flux et de la socket
             } catch (Exception e) {
                 System.out.println("Erreur: " + e);
             } finally {

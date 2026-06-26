@@ -41,11 +41,13 @@ public class serveur {
                     String cmd = input.readLine();
                     System.out.println("[SERVEUR] Commande recue: " + cmd);
 
+                    // Commande 1: Test de connexion
                     if ("1".equals(cmd)) {
                         System.out.println("[SERVEUR] commande 1 choisie");
                         out.println("Test de connexion OK");
                     }
 
+                    // Commande 2: Reception d'un fichier du client
                     else if ("2".equals(cmd)) {
                         System.out.println("[SERVEUR] commande 2 choisie");
 
@@ -119,6 +121,7 @@ public class serveur {
                         System.out.println("[SERVEUR] Fichier recu complet.");
                     }
 
+                    // Commande 3: Liste des fichiers du repertoire courant
                     else if ("3".equals(cmd)) {
                         System.out.println("[SERVEUR] commande 3 choisie");
                         System.out.println("[SERVEUR] Generation de la liste des fichiers...");
@@ -128,23 +131,30 @@ public class serveur {
 
                         if (fichiers != null) {
                             for (File fichier : fichiers) {
-                                out.println(fichier.getName());
+                                String type = fichier.isDirectory() ? "repertoire" : "fichier";
+                                out.println(fichier.getName() + " (" + type + ")");
                             }
                         }
                         out.println("LIST_END");
 
-                        System.out.println("[SERVEUR] Envoi de la liste vers le client.");
+                        System.out.println("[SERVEUR] Envoi de la liste (ligne par ligne) vers le client.");
                         System.out.println("[SERVEUR] Attente d'acquittement du client...");
                         String acquittementListe = input.readLine();
-                        System.out.println("[SERVEUR] Reponse recue: " + acquittementListe);
+                        if ("ACK_LIST".equals(acquittementListe)) {
+                            System.out.println("[SERVEUR] ACK_LIST recu.");
+                        } else {
+                            System.out.println("[SERVEUR] Acquittement inattendu: " + acquittementListe);
+                        }
                         System.out.println("[SERVEUR] Fin de communication.");
                     }
 
+                    // Commande 4: Quitter l'application
                     else if ("4".equals(cmd)) {
                         System.out.println("[SERVEUR] commande 4 choisie");
                         System.out.println("[SERVEUR] Le client quitte l'application.");
                     }
 
+                // Gestion des exceptions et fermeture de la socket client
                 } catch (IOException e) {
                     System.out.println("Erreur lors de la communication avec le client: " + e);
                 } finally {
@@ -173,7 +183,7 @@ public class serveur {
         return nomOriginal + "_cp";
     }
 
-    // Ecrire les fichiers recus dans le meme dossier source que serveur.java
+    // Repertoire de reception des fichiers sur le serveur
     private static File resoudreDossierReception() {
         File dossierApp = new File("src", "srv");
         if (dossierApp.exists() && dossierApp.isDirectory()) {
