@@ -19,10 +19,11 @@ public class client {
 
     public static void main(String args[]) {
 
+        // Port et adresse par defaut si non fournis en argument
         String adresseParDefaut = "127.0.0.1";
         int portParDefaut = 1500;
 
-        // lecture des arguments
+        // si l'adresse IP du serveur et le port sont fournis en argument, on les utilise
         if (args.length >= 1 && args[0] != null && !args[0].trim().isEmpty()) {
             adresseParDefaut = args[0].trim();
         }
@@ -39,9 +40,13 @@ public class client {
 
         System.out.println("[CLIENT] *** CLIENT FTP ***");
 
+        // initialisation du scanner pour la lecture des commandes utilisateur
         Scanner sc = new Scanner(System.in);
 
+        // socket
         Socket socketClient = null;
+
+        // input-output
         BufferedReader input = null;
         PrintWriter out = null;
 
