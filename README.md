@@ -118,3 +118,14 @@ java client
 La documentation de la classe Socket en Java peut être utile, notamment pour la gestion de la temporisation :
 
 - https://docs.oracle.com/javase/8/docs/api/java/net/Socket.html
+
+## Licence
+
+Ce projet est distribué sous la [licence MIT](LICENSE).
+
+Copyright © 2026 Michecarde LOUIS.
+
+Ce dépôt a été réalisé dans le cadre du cours **IFT3820 — Réseaux** à l’Université de Montréal. Toute reproduction ou soumission de ce projet, en tout ou en partie, comme travail personnel peut constituer une violation des règles d’intégrité académique.
+
+Pour plus d’information, consultez la [présentation officielle de la licence MIT](https://opensource.org/license/mit).
+
